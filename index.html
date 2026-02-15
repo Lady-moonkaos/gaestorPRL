@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<h1 class="titulo-cae">GOODES OF KAOSS</h1>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --negro:#0b0f18;
+    --gris:#141a26;
+    --color-borde:#ffd600;
+    --texto:#e6e6e6;
+}
+
+body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    background: radial-gradient(circle at 20% 20%, #1a2340, #0b0f18 60%);
+    color:var(--texto);
+    overflow-x:hidden;
+}
+
+/* ESTRELLAS */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity:0.55; /* antes 0.2 */
+    animation:moveStars 90s linear infinite;
+    z-index:-1;
+}
+
+@keyframes moveStars{
+    from{background-position:0 0;}
+    to{background-position:1000px 1000px;}
+}
+
+/* HEADER */
+header{
+    background:var(--gris);
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:2px solid var(--color-borde);
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+.user-panel{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.user-panel img{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    border:2px solid var(--color-borde);
+    object-fit:cover;
+}
+.titulo-cae{
+    color: var(--color-borde);
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+.section-title{
+    border:2px solid var(--color-borde);
+    border-radius:12px;
+    padding:6px 10px;
+    display:inline-block;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:20px;
+    padding:30px;
+}
+
+.section{
+    background:rgba(20,26,38,0.85);
+    backdrop-filter:blur(6px);
+    padding:20px;
+    border-radius:12px;
+    min-height:250px;
+    border:1px solid var(--color-borde);
+    box-shadow:0 0 10px rgba(255,214,0,0.2);
+    transition:0.3s;
+}
+
+.section:hover{
+    box-shadow:0 0 20px var(--color-borde);
+}
+
+
+button{
+    background:var(--color-borde);
+    border:none;
+    padding:6px 12px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:600;
+    margin-top:6px;
+}
+
+input, textarea{
+    width:100%;
+    padding:6px;
+    border-radius:6px;
+    border:1px solid #333;
+    background:#101521;
+    color:white;
+    margin-top:6px;
+}
+
+.stats{
+    text-align:center;
+    margin:10px;
+    opacity:0.7;
+    font-size:14px;
+}
+
+/* ESTACION DE MANDO */
+.command{
+    grid-column: span 1;
+}
+
+.console-line{
+    font-size:13px;
+    margin-bottom:5px;
+}
+
+.green-dot{
+    width:8px;
+    height:8px;
+    background:#00ff88;
+    border-radius:50%;
+    display:inline-block;
+    margin-right:6px;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{opacity:1;}
+    50%{opacity:0.3;}
+    100%{opacity:1;}
+}
+
+.checklist-item{
+    display:flex;
+    align-items:center;
+    font-size:13px;
+}
+
+/* MODAL PERFIL */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.7);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.modal-content{
+    background:#141a26;
+    padding:25px;
+    border-radius:12px;
+    width:320px;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:15px;
+    opacity:0.6;
+    font-size:14px;
+    border-top:1px solid #222;
+    margin-top:30px;
+}
+
+@media(max-width:1200px){
+    .grid{ grid-template-columns: repeat(2,1fr);}
+}
+@media(max-width:700px){
+    .grid{ grid-template-columns: 1fr;}
+}
+
+
+/* ================= LOGIN KAWAII ================= */
+
+#loginScreen{
+position:fixed;
+inset:0;
+background: radial-gradient(circle at 30% 30%, #1a2340, #0b0f18 70%);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:5000;
+font-family:'Inter',sans-serif;
+}
+
+.login-box{
+background:rgba(20,26,38,0.95);
+padding:40px;
+border-radius:20px;
+border:2px solid #ff4fa3;
+box-shadow:0 0 25px rgba(255,79,163,0.4);
+text-align:center;
+width:320px;
+animation:fadeIn 0.8s ease;
+}
+
+.login-box h2{
+color:#ff4fa3;
+margin-bottom:10px;
+}
+
+.login-box input{
+width:100%;
+padding:10px;
+border-radius:10px;
+border:1px solid #333;
+background:#101521;
+color:white;
+margin-bottom:15px;
+text-align:center;
+font-size:16px;
+}
+
+.login-box button{
+background:linear-gradient(45deg,#ff4fa3,#ff88c7);
+border:none;
+padding:10px 20px;
+border-radius:12px;
+cursor:pointer;
+font-weight:600;
+color:white;
+transition:0.3s;
+}
+
+.login-box button:hover{
+transform:scale(1.05);
+box-shadow:0 0 10px #ff4fa3;
+}
+
+#loginError{
+color:#ff6b6b;
+font-size:13px;
+margin-top:10px;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+
+
+
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- LOGIN KAWAII -->
+<div id="loginScreen">
+  <div class="login-box">
+    <h2>🌙 Acceso Privado</h2>
+    <p>Centro de Control CAE ✨</p>
+    <input type="password" id="passwordInput" placeholder="Introduce tu clave secreta 💖">
+    <button onclick="checkPassword()">Entrar</button>
+    <div id="loginError"></div>
+  </div>
+</div>
+
+
+<header>
+<button onclick="logout()">Cerrar sesión</button>
+
+<div>
+<strong>🐉CENTRO DE CONTROL NINJA CAE🐉</strong>
+</div>
+
+<div class="user-panel">
+<img id="profileImage" src="">
+<div>
+<strong id="profileName"></strong><br>
+<span id="profileRole"></span><br>
+<span id="profileEmail"></span><br>
+<button onclick="openProfileModal()">Editar perfil</button>
+</div>
+<input type="color" id="colorPicker">
+<input type="file" id="headerBgInput" accept="image/*">
+<button onclick="removeHeaderBg()">Eliminar Fondo</button>
+
+</div>
+</header>
+
+<div class="stats" id="stats"></div>
+<div class="grid" id="content"></div>
+
+<footer>
+© 2026 Almudena Avilés Piña · Centro de Control CAE ❤️🖤 
+</footer>
+
+<!-- MODAL PERFIL -->
+<div class="modal" id="profileModal">
+<div class="modal-content">
+<h3>Editar Perfil</h3>
+<input type="text" id="editName" placeholder="Nombre">
+<input type="text" id="editRole" placeholder="Rol">
+<input type="email" id="editEmail" placeholder="Email">
+<input type="file" id="editPhoto" accept="image/*">
+<button onclick="saveProfile()">Guardar</button>
+<button onclick="closeProfileModal()">Cancelar</button>
+</div>
+</div>
+
+<script>
+
+/* PERFIL */
+let profile = JSON.parse(localStorage.getItem("controlProfile")) || {
+    name:"AlmudeRna Avilés Piña",
+    role:"Administrativo PRL",
+    email:"prlalmudena@gmail.com",
+    photo:"https://i.pravatar.cc/150?img=12",
+    color:"#ffd600"
+};
+
+function loadProfile(){
+    profileName.innerText=profile.name;
+    profileRole.innerText=profile.role;
+    profileEmail.innerText=profile.email;
+    profileImage.src=profile.photo;
+    document.documentElement.style.setProperty('--color-borde', profile.color);
+    colorPicker.value=profile.color;
+}
+
+colorPicker.addEventListener("input",function(){
+    profile.color=this.value;
+    localStorage.setItem("controlProfile",JSON.stringify(profile));
+    loadProfile();
+});
+
+/* MODAL PERFIL */
+function openProfileModal(){
+    editName.value=profile.name;
+    editRole.value=profile.role;
+    editEmail.value=profile.email;
+    profileModal.style.display="flex";
+}
+
+function closeProfileModal(){
+    profileModal.style.display="none";
+}
+
+function saveProfile(){
+    profile.name=editName.value;
+    profile.role=editRole.value;
+    profile.email=editEmail.value;
+
+    const file=editPhoto.files[0];
+    if(file){
+        const reader=new FileReader();
+        reader.onload=function(e){
+            profile.photo=e.target.result;
+            localStorage.setItem("controlProfile",JSON.stringify(profile));
+            loadProfile();
+        }
+        reader.readAsDataURL(file);
+    } else {
+        localStorage.setItem("controlProfile",JSON.stringify(profile));
+        loadProfile();
+    }
+
+    closeProfileModal();
+}
+
+/* SECCIONES */
+const sections=[
+"Marco Normativo","RD 171/2004","Documentación CAE",
+"Plataformas","Evaluación Riesgos","Formación",
+"Vigilancia Salud","Accidentes","Auditorías"
+];
+
+// Secciones de imagen corporativa
+const imageSections = ["Logo Corporativo","Sello / Certificación"];
+
+
+let library=JSON.parse(localStorage.getItem("controlLibrary"))||{};
+let imageLibrary = JSON.parse(localStorage.getItem("controlImages")) || {};
+const container=document.getElementById("content");
+
+/* ESTACION DE MANDO */
+const commandDiv=document.createElement("div");
+commandDiv.className="section command";
+commandDiv.innerHTML=`
+<div class="section-title">ESTACIÓN DE MANDO</div>
+<div class="console-line"><span class="green-dot"></span>Sistema ACTIVO</div>
+<div id="datetime" class="console-line"></div>
+<hr>
+<strong>Notas tácticas</strong>
+<textarea id="notes" rows="4"></textarea>
+<div id="charCount" class="console-line"></div>
+<hr>
+<strong>Checklist</strong>
+<div id="checklist"></div>
+<input type="text" id="newTask" placeholder="Nueva tarea...">
+<button onclick="addTask()">Añadir</button>
+<button onclick="clearChecklist()">Eliminar Checklist</button>
+<button onclick="clearNotes()">Limpiar Notas</button>
+`;
+container.appendChild(commandDiv);
+
+/* RESTO SECCIONES */
+sections.forEach(sec=>{
+    if(!library[sec]) library[sec]=[];
+
+    const div=document.createElement("div");
+    div.className="section";
+    div.innerHTML=`
+    <div class="section-title">${sec} (${library[sec].length})</div>
+    <input type="file" accept="application/pdf" multiple onchange="uploadPDF(event,'${sec}')">
+    <div id="${sec}"></div>
+    `;
+    container.appendChild(div);
+});
+
+/* FECHA Y HORA */
+function updateDateTime(){
+    const now=new Date();
+    datetime.innerText=
+    "📅 "+now.toLocaleDateString()+"  ⏱ "+now.toLocaleTimeString();
+}
+setInterval(updateDateTime,1000);
+
+/* NOTAS */
+notes.value=localStorage.getItem("controlNotes")||"";
+notes.addEventListener("input",function(){
+    localStorage.setItem("controlNotes",notes.value);
+    charCount.innerText="Caracteres: "+notes.value.length;
+});
+charCount.innerText="Caracteres: "+notes.value.length;
+
+function clearNotes(){
+    notes.value="";
+    localStorage.removeItem("controlNotes");
+    charCount.innerText="Caracteres: 0";
+}
+
+/* CHECKLIST */
+/* CHECKLIST */
+let tasks=JSON.parse(localStorage.getItem("controlTasks"))||[];
+
+function renderTasks(){
+    checklist.innerHTML="";
+    tasks.forEach((task,i)=>{
+        checklist.innerHTML+=`
+        <div class="checklist-item">
+        <div>
+        <input type="checkbox" ${task.done?"checked":""} onchange="toggleTask(${i})">
+        ${task.text}
+        </div>
+        <button onclick="deleteTask(${i})">X</button>
+        </div>`;
+    });
+    localStorage.setItem("controlTasks",JSON.stringify(tasks));
+}
+
+function addTask(){
+    const val=newTask.value.trim();
+    if(val){
+        tasks.push({text:val,done:false});
+        newTask.value="";
+        renderTasks();
+    }
+}
+
+function toggleTask(i){
+    tasks[i].done=!tasks[i].done;
+    renderTasks();
+}
+
+function deleteTask(i){
+    tasks.splice(i,1);
+    renderTasks();
+}
+
+function clearChecklist(){
+    tasks=[];
+    localStorage.removeItem("controlTasks");
+    renderTasks();
+}
+
+renderTasks();
+
+
+/* DOCUMENTOS */
+function uploadPDF(event,section){
+    const files=event.target.files;
+    for(let file of files){
+        const reader=new FileReader();
+        reader.onload=function(e){
+            library[section].push({
+                name:file.name,
+                data:e.target.result
+            });
+            localStorage.setItem("controlLibrary",JSON.stringify(library));
+            renderAll();
+        }
+        reader.readAsDataURL(file);
+    }
+}
+
+function renderAll(){
+    let total=0;
+
+    sections.forEach(sec=>{
+        const secDiv=document.getElementById(sec);
+        secDiv.innerHTML="";
+
+        // Lista documentos
+        library[sec].forEach((doc,index)=>{
+            total++;
+            secDiv.innerHTML+=`
+            <div style="margin-bottom:6px;">
+                📄 ${doc.name}
+          <button onclick="openViewer('${sec}', ${index})">Ver</button>
+<button onclick="openInternalViewer('${sec}', ${index})" title="Visor interno">👁</button>
+<button onclick="downloadPDF('${sec}', ${index})">Descargar</button>
+<button onclick="deletePDF('${sec}', ${index})">Eliminar</button>
+
+
+            </div>`;
+        });
+
+        // Añadimos UN SOLO visor por sección
+      if(library[sec].length > 0){
+    secDiv.innerHTML+=`
+    <iframe 
+        id="viewer-${sec}" 
+        style="
+        width:100%;
+        height:160px;
+        margin-top:10px;
+        border-radius:8px;
+        border:1px solid var(--color-borde);
+        box-shadow:0 0 10px var(--color-borde);
+        display:none;
+        ">
+    </iframe>`;
+}
+
+    });
+
+    stats.innerText="Total documentos: "+total;
+}
+
+
+
+function openViewer(section,index){
+    const doc=library[section][index];
+    const newWindow=window.open();
+    newWindow.document.write(`
+        <style>body{margin:0;background:#111;}iframe{width:100%;height:100vh;border:none;}</style>
+        <iframe src="${doc.data}"></iframe>
+    `);
+}
+function deletePDF(section,index){
+    library[section].splice(index,1);
+    localStorage.setItem("controlLibrary",JSON.stringify(library));
+    renderAll();
+}
+
+loadProfile();
+renderAll();
+updateDateTime();
+
+/* ================= SISTEMA DE CONTRASEÑA ================= */
+
+const MASTER_PASSWORD = "AlmuyOsval26."; // cambia aquí
+
+function checkPassword(){
+    const input = document.getElementById("passwordInput").value;
+
+    if(input === MASTER_PASSWORD){
+        localStorage.setItem("controlAccess","true");
+        document.getElementById("loginScreen").style.display="none";
+    } else {
+        document.getElementById("loginError").innerText="Clave incorrecta 💔";
+    }
+}
+
+function logout(){
+    localStorage.removeItem("controlAccess");
+    location.reload();
+}
+
+function checkSession(){
+    const access = localStorage.getItem("controlAccess");
+    if(access === "true"){
+        document.getElementById("loginScreen").style.display="none";
+    }
+}
+
+checkSession();
+
+function updateGlow(){
+    document.querySelectorAll(".section").forEach(sec=>{
+        sec.style.boxShadow = "0 0 15px " + profile.color;
+    });
+}
+
+colorPicker.addEventListener("input",function(){
+    profile.color=this.value;
+    localStorage.setItem("controlProfile",JSON.stringify(profile));
+    loadProfile();
+    updateGlow();
+});
+
+updateGlow();
+
+function loadMiniViewer(section,index){
+    const doc = library[section][index];
+    const frame = document.getElementById("viewer-"+section);
+    frame.src = doc.data;
+}
+
+// === GRID IMAGEN CORPORATIVA ===
+const imageTitle = document.createElement("h2");
+imageTitle.textContent = "Imagen Corporativa";
+container.appendChild(imageTitle);
+
+const imageGrid = document.createElement("div");
+imageGrid.className = "grid";
+container.appendChild(imageGrid);
+
+imageSections.forEach(section => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const title = document.createElement("h3");
+  title.textContent = section;
+  card.appendChild(title);
+
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = "image/*";
+  input.style.display = "none";
+
+  input.onchange = e => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      imageLibrary[section] = reader.result;
+      localStorage.setItem("controlImages", JSON.stringify(imageLibrary));
+      renderImages();
+    };
+    reader.readAsDataURL(e.target.files[0]);
+  };
+
+  const uploadBtn = document.createElement("button");
+  uploadBtn.textContent = "Subir imagen";
+  uploadBtn.onclick = () => input.click();
+
+  const deleteBtn = document.createElement("button");
+  deleteBtn.textContent = "Eliminar";
+  deleteBtn.onclick = () => {
+    delete imageLibrary[section];
+    localStorage.setItem("controlImages", JSON.stringify(imageLibrary));
+    renderImages();
+  };
+
+  card.appendChild(uploadBtn);
+  card.appendChild(deleteBtn);
+  card.appendChild(input);
+  imageGrid.appendChild(card);
+});
+
+function renderImages() {
+  imageGrid.querySelectorAll("img").forEach(img => img.remove());
+
+  Object.keys(imageLibrary).forEach(section => {
+    const cards = [...imageGrid.children];
+    cards.forEach(card => {
+      if (card.querySelector("h3").textContent === section) {
+        const img = document.createElement("img");
+        img.src = imageLibrary[section];
+        img.style.width = "100%";
+        img.style.marginTop = "10px";
+        card.appendChild(img);
+      }
+    });
+  });
+}
+
+renderImages();
+/* ===== FONDO PERSONALIZADO HEADER ===== */
+
+const savedHeaderBg = localStorage.getItem("controlHeaderBg");
+
+if(savedHeaderBg){
+    document.querySelector("header").style.backgroundImage = `url(${savedHeaderBg})`;
+}
+
+headerBgInput.addEventListener("change", function(){
+    const file = this.files[0];
+    if(file){
+        const reader = new FileReader();
+        reader.onload = function(e){
+            document.querySelector("header").style.backgroundImage = `url(${e.target.result})`;
+            localStorage.setItem("controlHeaderBg", e.target.result);
+        }
+        reader.readAsDataURL(file);
+    }
+});
+
+function removeHeaderBg(){
+    localStorage.removeItem("controlHeaderBg");
+    document.querySelector("header").style.backgroundImage = "";
+}
+function downloadPDF(section, index) {
+    const doc = library[section][index];
+
+    const link = document.createElement("a");
+    link.href = doc.data;
+    link.download = doc.name;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+function openInternalViewer(section, index){
+    const doc = library[section][index];
+
+    const frame = document.getElementById("viewer-" + section);
+
+    if(frame){
+        frame.src = doc.data;
+        frame.style.display = "block";
+    }
+}
+
+
+
+
+</script>
+
+</body>
+</html>
